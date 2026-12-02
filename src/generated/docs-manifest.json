@@ -1,0 +1,894 @@
+{
+  "excluded": [
+    "sdk",
+    "cli",
+    "schedules-cli",
+    "plugins/publishing",
+    "community",
+    "hub/triggers/github",
+    "hub/self-hosting/github-app",
+    "hub/github",
+    "docker"
+  ],
+  "categoryLabels": {
+    "zh": {
+      "Getting started": "快速上手",
+      "Workspaces": "工作区",
+      "Providers": "Provider",
+      "Orchestration": "编排",
+      "Browser": "浏览器",
+      "Schedules": "定时任务",
+      "Configuration": "配置",
+      "Plugins": "插件",
+      "TypeScript SDK": "TypeScript SDK",
+      "Hub": "Hub",
+      "Troubleshooting": "故障排查"
+    }
+  },
+  "docs": [
+    {
+      "slug": "",
+      "path": "index",
+      "order": 1,
+      "category": "Getting started",
+      "en": {
+        "title": "Getting started",
+        "nav": "Getting started",
+        "description": "Install Zentlink and start running coding agents from anywhere."
+      },
+      "zh": {
+        "title": "快速上手",
+        "nav": "快速上手",
+        "description": "安装 Zentlink，随时随地运行编程 Agent。"
+      }
+    },
+    {
+      "slug": "why",
+      "path": "why",
+      "order": 2,
+      "category": "Getting started",
+      "en": {
+        "title": "Why Zentlink?",
+        "nav": "Why Zentlink?",
+        "description": "A full agentic development environment for running coding agents, editing files, reviewing changes, and testing your work."
+      },
+      "zh": {
+        "title": "为什么选择 Zentlink？",
+        "nav": "为什么选择 Zentlink？",
+        "description": "一个完整的 Agent 开发环境，用于运行编程 Agent、编辑文件、审查改动和测试你的工作。"
+      }
+    },
+    {
+      "slug": "connectivity",
+      "path": "connectivity",
+      "order": 4,
+      "category": "Getting started",
+      "en": {
+        "title": "Connectivity",
+        "nav": "Connectivity",
+        "description": "Connect a Zentlink client to your daemon through SSH, the relay, or Tailscale."
+      },
+      "zh": {
+        "title": "连接",
+        "nav": "连接",
+        "description": "通过 SSH、中继或 Tailscale 把 Zentlink 客户端连接到你的 daemon。"
+      }
+    },
+    {
+      "slug": "security",
+      "path": "security",
+      "order": 5,
+      "category": "Getting started",
+      "en": {
+        "title": "Security",
+        "nav": "Security",
+        "description": "Security model for Zentlink: architecture overview, connection methods, relay encryption, and best practices."
+      },
+      "zh": {
+        "title": "安全",
+        "nav": "安全",
+        "description": "Zentlink 的安全模型：架构概览、连接方式、中继加密和最佳实践。"
+      }
+    },
+    {
+      "slug": "updates",
+      "path": "updates",
+      "order": 5,
+      "category": "Getting started",
+      "en": {
+        "title": "Updates",
+        "nav": "Updates",
+        "description": "How Zentlink releases work, the difference between stable and beta channels, and how to opt in to earlier updates."
+      },
+      "zh": {
+        "title": "更新",
+        "nav": "更新",
+        "description": "Zentlink 如何发布版本、稳定版与测试版渠道的区别，以及如何提前获取更新。"
+      }
+    },
+    {
+      "slug": "web-ui",
+      "path": "web-ui",
+      "order": 6,
+      "category": "Getting started",
+      "en": {
+        "title": "Self-hosting the web UI",
+        "nav": "Web UI",
+        "description": "Serve the Zentlink web app from your own daemon and reach it over your own LAN, VPN, reverse proxy, or tunnel."
+      },
+      "zh": {
+        "title": "自托管 Web UI",
+        "nav": "Web UI",
+        "description": "从你自己的 daemon 提供 Zentlink Web 应用，并通过你自己的局域网、VPN、反向代理或隧道访问它。"
+      }
+    },
+    {
+      "slug": "workspaces",
+      "path": "workspaces",
+      "order": 10,
+      "category": "Workspaces",
+      "en": {
+        "title": "Workspaces",
+        "nav": "Workspaces",
+        "description": "Understand how Zentlink groups working directories, agents, terminals, and browsers into workspaces."
+      },
+      "zh": {
+        "title": "工作区",
+        "nav": "工作区",
+        "description": "了解 Zentlink 如何把工作目录、Agent、终端和浏览器组织成工作区。"
+      }
+    },
+    {
+      "slug": "worktrees",
+      "path": "worktrees/index",
+      "order": 11,
+      "category": "Workspaces",
+      "en": {
+        "title": "Git worktrees",
+        "nav": "Git worktrees",
+        "description": "Run agents in isolated git worktrees with setup hooks, scripts, and long-running services."
+      },
+      "zh": {
+        "title": "Git worktree",
+        "nav": "Git worktree",
+        "description": "在隔离的 Git worktree 中运行 Agent，并配置 setup 钩子、脚本和长时间运行的服务。"
+      }
+    },
+    {
+      "slug": "parallel-development",
+      "path": "parallel-development",
+      "order": 12,
+      "category": "Workspaces",
+      "en": {
+        "title": "Run parallel tasks",
+        "nav": "Run parallel tasks",
+        "description": "Run coding agents in separate worktrees, review their diffs, and test each change with terminals and the built-in browser in Zentlink."
+      },
+      "zh": {
+        "title": "运行并行任务",
+        "nav": "运行并行任务",
+        "description": "在 Zentlink 中让编程 Agent 在不同的 worktree 中运行，审查它们的 diff，并用终端和内置浏览器测试每个改动。"
+      }
+    },
+    {
+      "slug": "worktrees/worktreeinclude",
+      "path": "worktrees/worktreeinclude",
+      "order": 12,
+      "category": "Workspaces",
+      "en": {
+        "title": ".worktreeinclude",
+        "nav": ".worktreeinclude",
+        "description": "Copy gitignored local files into new Zentlink worktrees."
+      },
+      "zh": {
+        "title": ".worktreeinclude",
+        "nav": ".worktreeinclude",
+        "description": "将 Git 忽略的本地文件复制到新的 Zentlink worktree。"
+      }
+    },
+    {
+      "slug": "providers",
+      "path": "providers",
+      "order": 20,
+      "category": "Providers",
+      "en": {
+        "title": "Providers",
+        "nav": "Providers",
+        "description": "How Zentlink thinks about coding agents, wrapping existing CLIs, native vs ACP support, and where to go next."
+      },
+      "zh": {
+        "title": "Provider",
+        "nav": "Provider",
+        "description": "Zentlink 如何看待编程 Agent：封装现有 CLI、原生支持与 ACP 支持，以及接下来去哪里。"
+      }
+    },
+    {
+      "slug": "supported-providers",
+      "path": "supported-providers",
+      "order": 21,
+      "category": "Providers",
+      "en": {
+        "title": "Supported providers",
+        "nav": "Supported providers",
+        "description": "Every coding agent Zentlink can launch, natively supported providers and the ACP catalog."
+      },
+      "zh": {
+        "title": "支持的 Provider",
+        "nav": "支持的 Provider",
+        "description": "Zentlink 可以启动的所有编程 Agent，包括原生支持的 Provider 和 ACP 目录。"
+      }
+    },
+    {
+      "slug": "custom-providers",
+      "path": "custom-providers",
+      "order": 22,
+      "category": "Providers",
+      "en": {
+        "title": "Custom providers",
+        "nav": "Custom providers",
+        "description": "Configure custom providers, alternative endpoints, profiles, custom binaries, and ACP agents in ~/.zentlink/config.json."
+      },
+      "zh": {
+        "title": "自定义 Provider",
+        "nav": "自定义 Provider",
+        "description": "在 ~/.zentlink/config.json 中配置自定义 Provider、替代端点、多个配置、自定义二进制和 ACP Agent。"
+      }
+    },
+    {
+      "slug": "claude-code",
+      "path": "claude-code",
+      "order": 23,
+      "category": "Providers",
+      "en": {
+        "title": "Claude Code",
+        "nav": "Claude Code",
+        "description": "Run Claude Code in Zentlink using your existing Claude plan."
+      },
+      "zh": {
+        "title": "Claude Code",
+        "nav": "Claude Code",
+        "description": "使用你现有的 Claude 套餐在 Zentlink 中运行 Claude Code。"
+      }
+    },
+    {
+      "slug": "codex",
+      "path": "codex",
+      "order": 24,
+      "category": "Providers",
+      "en": {
+        "title": "Codex",
+        "nav": "Codex",
+        "description": "Run Codex in Zentlink using the official Codex CLI and your existing OpenAI account."
+      },
+      "zh": {
+        "title": "Codex",
+        "nav": "Codex",
+        "description": "使用官方 Codex CLI 和你现有的 OpenAI 账号在 Zentlink 中运行 Codex。"
+      }
+    },
+    {
+      "slug": "muse-code",
+      "path": "muse-code",
+      "order": 25,
+      "category": "Providers",
+      "en": {
+        "title": "Muse Code",
+        "nav": "Muse Code",
+        "description": "Install and configure Muse Code for Zentlink."
+      },
+      "zh": {
+        "title": "Muse Code",
+        "nav": "Muse Code",
+        "description": "为 Zentlink 安装和配置 Muse Code。"
+      }
+    },
+    {
+      "slug": "schedules",
+      "path": "schedules",
+      "order": 25,
+      "category": "Schedules",
+      "en": {
+        "title": "Schedules",
+        "nav": "Overview",
+        "description": "Run fresh agents on cron schedules or wake an existing agent with a heartbeat."
+      },
+      "zh": {
+        "title": "定时任务",
+        "nav": "概览",
+        "description": "按 cron 计划运行新的 Agent，或用 heartbeat 唤醒已有的 Agent。"
+      }
+    },
+    {
+      "slug": "schedules-chat",
+      "path": "schedules-chat",
+      "order": 26,
+      "category": "Schedules",
+      "en": {
+        "title": "Schedules from chat",
+        "nav": "Chat",
+        "description": "Ask an agent in chat to set up and manage a schedule for you."
+      },
+      "zh": {
+        "title": "在聊天中创建定时任务",
+        "nav": "聊天",
+        "description": "在聊天中让 Agent 为你创建和管理定时任务。"
+      }
+    },
+    {
+      "slug": "orchestration",
+      "path": "orchestration",
+      "order": 30,
+      "category": "Orchestration",
+      "en": {
+        "title": "Orchestration",
+        "nav": "Overview",
+        "description": "Coordinate agents across providers and machines, delegate work, and keep tasks moving with schedules and heartbeats."
+      },
+      "zh": {
+        "title": "编排",
+        "nav": "概览",
+        "description": "跨 Provider 和机器协调 Agent、委派工作，并用定时任务和 heartbeat 让任务持续推进。"
+      }
+    },
+    {
+      "slug": "orchestration-workflows",
+      "path": "orchestration-workflows",
+      "order": 31,
+      "category": "Orchestration",
+      "en": {
+        "title": "Common orchestration workflows",
+        "nav": "Common workflows",
+        "description": "Prompts for delegating, parallelizing, reviewing, and continuing agent work with Zentlink."
+      },
+      "zh": {
+        "title": "常用编排工作流",
+        "nav": "常用工作流",
+        "description": "用 Zentlink 委派、并行、审查和延续 Agent 工作的提示词。"
+      }
+    },
+    {
+      "slug": "agent-profiles",
+      "path": "agent-profiles",
+      "order": 32,
+      "category": "Orchestration",
+      "en": {
+        "title": "Agent profiles",
+        "nav": "Agent profiles",
+        "description": "Save agent settings for one-click selection and use notes to guide delegation for UI work, planning, and reviews."
+      },
+      "zh": {
+        "title": "Agent 配置",
+        "nav": "Agent 配置",
+        "description": "保存 Agent 设置以便一键选择，并用说明指导 UI 工作、规划和审查的委派。"
+      }
+    },
+    {
+      "slug": "skills",
+      "path": "skills",
+      "order": 33,
+      "category": "Orchestration",
+      "en": {
+        "title": "Orchestration skills",
+        "nav": "Skills",
+        "description": "Reusable workflows for handing off tasks, getting a second opinion, and planning with multiple agents."
+      },
+      "zh": {
+        "title": "编排技能",
+        "nav": "技能",
+        "description": "用于移交任务、获取第二意见以及多 Agent 规划的可复用工作流。"
+      }
+    },
+    {
+      "slug": "mcp",
+      "path": "mcp",
+      "order": 34,
+      "category": "Orchestration",
+      "en": {
+        "title": "MCP reference",
+        "nav": "MCP reference",
+        "description": "Reference for the Zentlink tools agents use to manage agents, workspaces, scripts, terminals, and schedules."
+      },
+      "zh": {
+        "title": "MCP 参考",
+        "nav": "MCP 参考",
+        "description": "Agent 用来管理 Agent、工作区、脚本、终端和定时任务的 Zentlink 工具参考。"
+      }
+    },
+    {
+      "slug": "browser",
+      "path": "browser",
+      "order": 35,
+      "category": "Browser",
+      "en": {
+        "title": "Browser automation",
+        "nav": "Overview",
+        "description": "Give agents a real browser inside Zentlink to open pages, click, type, and verify their work."
+      },
+      "zh": {
+        "title": "浏览器自动化",
+        "nav": "概览",
+        "description": "在 Zentlink 中给 Agent 一个真实的浏览器，用来打开页面、点击、输入并验证它们的工作。"
+      }
+    },
+    {
+      "slug": "browser-when",
+      "path": "browser-when",
+      "order": 36,
+      "category": "Browser",
+      "en": {
+        "title": "When to use the Zentlink browser",
+        "nav": "When to use",
+        "description": "When to reach for Zentlink's built-in browser instead of Playwright or agent-browser."
+      },
+      "zh": {
+        "title": "何时使用 Zentlink 浏览器",
+        "nav": "何时使用",
+        "description": "什么时候该用 Zentlink 内置浏览器，而不是 Playwright 或 agent-browser。"
+      }
+    },
+    {
+      "slug": "browser-tools",
+      "path": "browser-tools",
+      "order": 37,
+      "category": "Browser",
+      "en": {
+        "title": "Browser tools",
+        "nav": "Tools reference",
+        "description": "The browser_* MCP tools agents use to drive Zentlink browser tabs."
+      },
+      "zh": {
+        "title": "浏览器工具",
+        "nav": "工具参考",
+        "description": "Agent 用来操作 Zentlink 浏览器标签页的 browser_* MCP 工具。"
+      }
+    },
+    {
+      "slug": "configuration",
+      "path": "configuration",
+      "order": 40,
+      "category": "Configuration",
+      "en": {
+        "title": "Configuration",
+        "nav": "Configuration",
+        "description": "Configure managed instances and foreground deployments."
+      },
+      "zh": {
+        "title": "配置",
+        "nav": "配置",
+        "description": "配置托管实例和前台部署。"
+      }
+    },
+    {
+      "slug": "voice",
+      "path": "voice",
+      "order": 41,
+      "category": "Configuration",
+      "en": {
+        "title": "Voice",
+        "nav": "Voice",
+        "description": "Zentlink voice architecture, local-first model execution, and provider configuration."
+      },
+      "zh": {
+        "title": "语音",
+        "nav": "语音",
+        "description": "Zentlink 的语音架构、本地优先的模型执行以及 Provider 配置。"
+      }
+    },
+    {
+      "slug": "metadata-generation",
+      "path": "metadata-generation",
+      "order": 42,
+      "category": "Configuration",
+      "en": {
+        "title": "Metadata generation",
+        "nav": "Metadata generation",
+        "description": "How Zentlink uses providers to generate branch names, commit messages, and pull request text, and how to configure them."
+      },
+      "zh": {
+        "title": "元数据生成",
+        "nav": "元数据生成",
+        "description": "Zentlink 如何使用 Provider 生成分支名、提交信息和 PR 文本，以及如何配置。"
+      }
+    },
+    {
+      "slug": "plugins",
+      "path": "plugins/index",
+      "order": 44,
+      "category": "Plugins",
+      "en": {
+        "title": "Plugin quickstart",
+        "nav": "Quickstart",
+        "description": "Build, install, share, and update a trusted Zentlink plugin."
+      },
+      "zh": {
+        "title": "插件快速上手",
+        "nav": "快速上手",
+        "description": "构建、安装、分享和更新一个受信任的 Zentlink 插件。"
+      }
+    },
+    {
+      "slug": "plugins/providers",
+      "path": "plugins/providers",
+      "order": 46,
+      "category": "Plugins",
+      "en": {
+        "title": "Build a provider plugin",
+        "nav": "Provider plugins",
+        "description": "Add a coding agent to Zentlink directly or adapt an ACP agent."
+      },
+      "zh": {
+        "title": "构建 Provider 插件",
+        "nav": "Provider 插件",
+        "description": "直接把编程 Agent 接入 Zentlink，或适配一个 ACP Agent。"
+      }
+    },
+    {
+      "slug": "plugins/migration",
+      "path": "plugins/migration",
+      "order": 47,
+      "category": "Plugins",
+      "en": {
+        "title": "Migrate a plugin to runtime entries",
+        "nav": "Migration",
+        "description": "Mechanical migration from a mixed plugin entry to explicit client and server entries."
+      },
+      "zh": {
+        "title": "把插件迁移到运行时入口",
+        "nav": "迁移",
+        "description": "把混合的插件入口机械地迁移为显式的客户端入口和服务端入口。"
+      }
+    },
+    {
+      "slug": "plugins/hooks",
+      "path": "plugins/hooks",
+      "order": 48,
+      "category": "Plugins",
+      "en": {
+        "title": "Plugin hooks",
+        "nav": "Hooks",
+        "description": "Register hooks to change requests or observe agent and workspace operations."
+      },
+      "zh": {
+        "title": "插件钩子",
+        "nav": "钩子",
+        "description": "为 Agent 和工作区操作注册钩子，修改请求或接收通知。"
+      }
+    },
+    {
+      "slug": "plugins/reference",
+      "path": "plugins/reference",
+      "order": 49,
+      "category": "Plugins",
+      "en": {
+        "title": "Plugin reference",
+        "nav": "Reference",
+        "description": "Local plugin files, client and server runtimes, platform limits, contributions, RPCs, lifecycle, hosts, and CLI commands."
+      },
+      "zh": {
+        "title": "插件参考",
+        "nav": "参考",
+        "description": "本地插件文件、客户端和服务端运行时、平台限制、贡献、RPC、生命周期、宿主环境和 CLI 命令。"
+      }
+    },
+    {
+      "slug": "hub",
+      "path": "hub/index",
+      "order": 60,
+      "category": "Hub",
+      "en": {
+        "title": "Hub",
+        "nav": "Overview",
+        "description": "The layer above your daemons. Register them, give them capabilities, and share them with your team."
+      },
+      "zh": {
+        "title": "Hub",
+        "nav": "概览",
+        "description": "位于 daemon 之上的一层。注册 daemon，为它们赋予能力，并与团队共享。"
+      }
+    },
+    {
+      "slug": "hub/quickstart",
+      "path": "hub/quickstart",
+      "order": 61,
+      "category": "Hub",
+      "en": {
+        "title": "Hub quickstart",
+        "nav": "Quickstart",
+        "description": "Run Hub locally and answer a Slack mention with an agent on your machine."
+      },
+      "zh": {
+        "title": "Hub 快速开始",
+        "nav": "快速开始",
+        "description": "在本地运行 Hub，并用你机器上的 Agent 回复一次 Slack 提及。"
+      }
+    },
+    {
+      "slug": "hub/concepts",
+      "path": "hub/concepts",
+      "order": 62,
+      "category": "Hub",
+      "en": {
+        "title": "How Hub works",
+        "nav": "How it works",
+        "description": "How a provider event reaches a workflow and a Zentlink daemon."
+      },
+      "zh": {
+        "title": "Hub 工作原理",
+        "nav": "工作原理",
+        "description": "Provider 事件如何到达 workflow 和 Zentlink daemon。"
+      }
+    },
+    {
+      "slug": "hub/daemons",
+      "path": "hub/daemons",
+      "order": 63,
+      "category": "Hub",
+      "en": {
+        "title": "Daemons in Hub",
+        "nav": "Daemons",
+        "description": "Enroll a machine with Hub, reference it from configuration, and understand what Hub owns once it is connected."
+      },
+      "zh": {
+        "title": "Hub 中的 daemon",
+        "nav": "Daemon",
+        "description": "把一台机器注册到 Hub，在配置中引用它，并了解连接后 Hub 负责哪些事情。"
+      }
+    },
+    {
+      "slug": "hub/workflows",
+      "path": "hub/workflows",
+      "order": 64,
+      "category": "Hub",
+      "en": {
+        "title": "Hub workflows",
+        "nav": "Workflows",
+        "description": "Build ordered Hub workflows with prompts, routing, outputs, and provider authority."
+      },
+      "zh": {
+        "title": "Hub workflow",
+        "nav": "Workflow",
+        "description": "用提示词、路由、输出和 Provider 权限构建有序的 Hub workflow。"
+      }
+    },
+    {
+      "slug": "hub/triggers",
+      "path": "hub/triggers/index",
+      "order": 66,
+      "category": "Hub",
+      "en": {
+        "title": "Hub triggers",
+        "nav": "Triggers",
+        "description": "How Hub matches an inbound event to a trigger: events, filters, and the allowlist that gates every execution."
+      },
+      "zh": {
+        "title": "Hub 触发器",
+        "nav": "触发器",
+        "description": "Hub 如何把入站事件匹配到触发器：事件、过滤条件，以及把关每次执行的白名单。"
+      }
+    },
+    {
+      "slug": "hub/triggers/slack",
+      "path": "hub/triggers/slack",
+      "order": 68,
+      "category": "Hub",
+      "en": {
+        "title": "Slack triggers",
+        "nav": "Slack",
+        "description": "Configure Slack mentions and thread replies in one workflow file."
+      },
+      "zh": {
+        "title": "Slack 触发器",
+        "nav": "Slack",
+        "description": "在一个 workflow 文件中配置 Slack 提及与子区回复。"
+      }
+    },
+    {
+      "slug": "hub/triggers/discord",
+      "path": "hub/triggers/discord",
+      "order": 69,
+      "category": "Hub",
+      "en": {
+        "title": "Discord triggers",
+        "nav": "Discord",
+        "description": "Configure Discord mentions and replies in one workflow file."
+      },
+      "zh": {
+        "title": "Discord 触发器",
+        "nav": "Discord",
+        "description": "在一个 workflow 文件中配置 Discord 提及与回复。"
+      }
+    },
+    {
+      "slug": "hub/configuration",
+      "path": "hub/configuration/index",
+      "order": 70,
+      "category": "Hub",
+      "en": {
+        "title": "Hub configuration",
+        "nav": "Configuration",
+        "description": "Generate, edit, and deploy organization triggers from your repository."
+      },
+      "zh": {
+        "title": "Hub 配置",
+        "nav": "配置",
+        "description": "从你的仓库生成、编辑和部署组织触发器。"
+      }
+    },
+    {
+      "slug": "hub/configuration/hub-yml",
+      "path": "hub/configuration/hub-yml",
+      "order": 71,
+      "category": "Hub",
+      "en": {
+        "title": "Hub configuration reference",
+        "nav": "Configuration reference",
+        "description": "Canonical Hub resource, workflow, agent, expression, and prompt fields."
+      },
+      "zh": {
+        "title": "Hub 配置参考",
+        "nav": "配置参考",
+        "description": "Hub 资源、workflow、Agent、表达式和提示词字段的标准参考。"
+      }
+    },
+    {
+      "slug": "hub/activity",
+      "path": "hub/activity",
+      "order": 72,
+      "category": "Hub",
+      "en": {
+        "title": "Hub activity",
+        "nav": "Activity",
+        "description": "Read what Hub did with an event, tell a filtered event from an unrouted one, and debug a trigger that did nothing."
+      },
+      "zh": {
+        "title": "Hub 活动",
+        "nav": "活动",
+        "description": "查看 Hub 如何处理一个事件，区分被过滤和未路由的事件，并排查没有任何反应的触发器。"
+      }
+    },
+    {
+      "slug": "hub/hosted",
+      "path": "hub/hosted",
+      "order": 73,
+      "category": "Hub",
+      "en": {
+        "title": "Hosted Hub",
+        "nav": "Hosted",
+        "description": "Sign in to the managed Zentlink Hub or self-host the same service."
+      },
+      "zh": {
+        "title": "托管 Hub",
+        "nav": "托管版",
+        "description": "登录托管的 Zentlink Hub，或自行托管同一个服务。"
+      }
+    },
+    {
+      "slug": "hub/self-hosting",
+      "path": "hub/self-hosting/index",
+      "order": 74,
+      "category": "Hub",
+      "en": {
+        "title": "Self-hosting Hub",
+        "nav": "Self-hosting",
+        "description": "Run Hub locally with its embedded database, or deploy it with PostgreSQL."
+      },
+      "zh": {
+        "title": "自托管 Hub",
+        "nav": "自托管",
+        "description": "使用内嵌数据库在本地运行 Hub，或配合 PostgreSQL 部署。"
+      }
+    },
+    {
+      "slug": "hub/self-hosting/slack-app",
+      "path": "hub/self-hosting/slack-app",
+      "order": 76,
+      "category": "Hub",
+      "en": {
+        "title": "Slack for Hub",
+        "nav": "Slack app",
+        "description": "Connect Slack over Socket Mode, or use webhooks from a public Hub."
+      },
+      "zh": {
+        "title": "在 Hub 中使用 Slack",
+        "nav": "Slack 应用",
+        "description": "通过 Socket Mode 连接 Slack，或从公开的 Hub 使用 webhook。"
+      }
+    },
+    {
+      "slug": "hub/self-hosting/discord-app",
+      "path": "hub/self-hosting/discord-app",
+      "order": 77,
+      "category": "Hub",
+      "en": {
+        "title": "Discord for Hub",
+        "nav": "Discord app",
+        "description": "Create the Discord application your Hub uses and connect a server."
+      },
+      "zh": {
+        "title": "为 Hub 配置 Discord",
+        "nav": "Discord 应用",
+        "description": "创建 Hub 使用的 Discord 应用并连接服务器。"
+      }
+    },
+    {
+      "slug": "hub/faq",
+      "path": "hub/faq",
+      "order": 78,
+      "category": "Hub",
+      "en": {
+        "title": "Hub FAQ",
+        "nav": "FAQ",
+        "description": "Common questions about projects, connections, configuration, and daemons in Zentlink Hub."
+      },
+      "zh": {
+        "title": "Hub 常见问题",
+        "nav": "常见问题",
+        "description": "关于 Zentlink Hub 中项目、连接、配置和 daemon 的常见问题。"
+      }
+    },
+    {
+      "slug": "hub/api",
+      "path": "hub/api",
+      "order": 79,
+      "category": "Hub",
+      "en": {
+        "title": "Hub public API",
+        "nav": "Public API",
+        "description": "Use organization credentials to install triggers, manage legacy configuration, dispatch runs, and enroll daemons."
+      },
+      "zh": {
+        "title": "Hub 公开 API",
+        "nav": "公开 API",
+        "description": "使用组织凭据安装触发器、管理旧版配置、发起运行和注册 daemon。"
+      }
+    },
+    {
+      "slug": "hub/security",
+      "path": "hub/security",
+      "order": 80,
+      "category": "Hub",
+      "en": {
+        "title": "Hub security",
+        "nav": "Security",
+        "description": "Security boundaries, untrusted input, provider controls, and explicit workflow authority."
+      },
+      "zh": {
+        "title": "Hub 安全",
+        "nav": "安全",
+        "description": "安全边界、不受信任的输入、Provider 控制以及显式的 workflow 权限。"
+      }
+    },
+    {
+      "slug": "troubleshooting",
+      "path": "troubleshooting",
+      "order": 90,
+      "category": "Troubleshooting",
+      "en": {
+        "title": "Troubleshooting",
+        "nav": "Common problems",
+        "description": "Fix Linux AppImage launch errors, missing providers, and environment mismatches."
+      },
+      "zh": {
+        "title": "故障排查",
+        "nav": "常见问题",
+        "description": "修复 Linux AppImage 启动错误、找不到 Provider 以及环境不一致的问题。"
+      }
+    },
+    {
+      "slug": "plugins/sidebar-views",
+      "path": "plugins/sidebar-views",
+      "order": 999,
+      "category": "Plugins",
+      "en": {
+        "title": "Build a sidebar view",
+        "nav": "Build a sidebar view",
+        "description": ""
+      },
+      "zh": {
+        "title": "构建侧边栏视图",
+        "nav": "构建侧边栏视图",
+        "description": ""
+      }
+    }
+  ]
+}
