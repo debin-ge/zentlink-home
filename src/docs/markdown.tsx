@@ -52,7 +52,7 @@ function flattenDirectives(markdown: string) {
     .replace(/^:::\s*$/gm, "");
 }
 
-const SITE = /^https?:\/\/(www\.)?zentlink\.sh(?=\/(docs|plugins|hub)(\/|#|$))/;
+const SITE = /^https?:\/\/(www\.)?zentic\.sh(?=\/(docs|plugins|hub)(\/|#|$))/;
 
 /** Where a doc link leads: a path on this site, or null for an outside address. */
 function resolve(href: string, docPath: string): string | null {
