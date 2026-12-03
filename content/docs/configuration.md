@@ -35,7 +35,7 @@ Minimal example that configures listening address, hostnames, and MCP:
   "$schema": "https://zentic.sh/schemas/zentlink.config.v1.json",
   "version": 1,
   "daemon": {
-    "listen": "127.0.0.1:6767",
+    "listen": "127.0.0.1:9368",
     "hostnames": ["localhost", ".localhost"],
     "mcp": { "enabled": true }
   }
@@ -149,7 +149,7 @@ Or persist it in `config.json`:
 }
 ```
 
-When enabled, open the daemon HTTP origin, for example `http://localhost:6767/`, to load the web app. Static UI files load without daemon auth; API and WebSocket requests still require the configured password.
+When enabled, open the daemon HTTP origin, for example `http://localhost:9368/`, to load the web app. Static UI files load without daemon auth; API and WebSocket requests still require the configured password.
 
 ## Logging
 
@@ -219,14 +219,14 @@ The CLI picks up a password from, in order:
 1. The `password` query parameter on a `tcp://` host URI:
 
    ```bash
-   zentlink --host "tcp://192.168.1.10:6767?password=my-secret" ls
+   zentlink --host "tcp://192.168.1.10:9368?password=my-secret" ls
    ```
 
-2. The `ZENTLINK_PASSWORD` environment variable, used as a fallback when the host carries no embedded password (works for `localhost:6767`, bare `host:port`, or `tcp://` hosts without a `password=` query):
+2. The `ZENTLINK_PASSWORD` environment variable, used as a fallback when the host carries no embedded password (works for `localhost:9368`, bare `host:port`, or `tcp://` hosts without a `password=` query):
 
    ```bash
    ZENTLINK_PASSWORD=my-secret zentlink ls
-   ZENTLINK_PASSWORD=my-secret zentlink --host 192.168.1.10:6767 ls
+   ZENTLINK_PASSWORD=my-secret zentlink --host 192.168.1.10:9368 ls
    ```
 
 A `password=` in the URI always wins over the env var, so you can keep `ZENTLINK_PASSWORD` set globally and still target a different daemon by spelling its password into the URI.

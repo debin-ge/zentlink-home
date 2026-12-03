@@ -33,7 +33,7 @@ Zentlink 默认使用 `~/.zentlink` 作为主目录。配置文件是：
   "$schema": "https://zentic.sh/schemas/zentlink.config.v1.json",
   "version": 1,
   "daemon": {
-    "listen": "127.0.0.1:6767",
+    "listen": "127.0.0.1:9368",
     "hostnames": ["localhost", ".localhost"],
     "mcp": { "enabled": true }
   }
@@ -141,7 +141,7 @@ ZENTLINK_WEB_UI_ENABLED=true zentlink daemon run
 }
 ```
 
-启用后，打开 daemon 的 HTTP 地址（例如 `http://localhost:6767/`）即可加载 Web 应用。静态 UI 文件无需 daemon 身份验证即可加载；API 和 WebSocket 请求仍然需要配置的密码。
+启用后，打开 daemon 的 HTTP 地址（例如 `http://localhost:9368/`）即可加载 Web 应用。静态 UI 文件无需 daemon 身份验证即可加载；API 和 WebSocket 请求仍然需要配置的密码。
 
 ## 日志 {#logging}
 
@@ -211,14 +211,14 @@ CLI 按以下顺序获取密码：
 1. `tcp://` 主机 URI 上的 `password` 查询参数：
 
    ```bash
-   zentlink --host "tcp://192.168.1.10:6767?password=my-secret" ls
+   zentlink --host "tcp://192.168.1.10:9368?password=my-secret" ls
    ```
 
-2. `ZENTLINK_PASSWORD` 环境变量，在主机未携带内嵌密码时作为后备使用（适用于 `localhost:6767`、裸的 `host:port`，或不带 `password=` 查询参数的 `tcp://` 主机）：
+2. `ZENTLINK_PASSWORD` 环境变量，在主机未携带内嵌密码时作为后备使用（适用于 `localhost:9368`、裸的 `host:port`，或不带 `password=` 查询参数的 `tcp://` 主机）：
 
    ```bash
    ZENTLINK_PASSWORD=my-secret zentlink ls
-   ZENTLINK_PASSWORD=my-secret zentlink --host 192.168.1.10:6767 ls
+   ZENTLINK_PASSWORD=my-secret zentlink --host 192.168.1.10:9368 ls
    ```
 
 URI 中的 `password=` 总是优先于环境变量，因此你可以全局设置 `ZENTLINK_PASSWORD`，同时通过在 URI 中写明密码来连接另一个 daemon。

@@ -222,11 +222,11 @@ Services launched from the same workspace see each other's ports and proxy URLs.
 
 ```
 ZENTLINK_PORT=3000                         # this service's port
-ZENTLINK_URL=http://web--my-app.localhost:6767  # this service's proxy URL
+ZENTLINK_URL=http://web--my-app.localhost:9368  # this service's proxy URL
 ZENTLINK_SERVICE_API_PORT=51732
-ZENTLINK_SERVICE_API_URL=http://api--my-app.localhost:6767
+ZENTLINK_SERVICE_API_URL=http://api--my-app.localhost:9368
 ZENTLINK_SERVICE_WEB_PORT=3000
-ZENTLINK_SERVICE_WEB_URL=http://web--my-app.localhost:6767
+ZENTLINK_SERVICE_WEB_URL=http://web--my-app.localhost:9368
 ```
 
 Script names are upper-cased and non-alphanumerics become `_`. Point your frontend at `$ZENTLINK_SERVICE_API_URL` instead of hard-coding a port.
