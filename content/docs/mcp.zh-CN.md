@@ -10,9 +10,9 @@ nav: MCP 参考
 
 ## 配置 {#configuration}
 
-| 设置                          | 默认值  | 用途                                      |
-| ----------------------------- | ------- | ----------------------------------------- |
-| `daemon.mcp.enabled`          | `true`  | 运行 MCP 服务器。                         |
+| 设置                          | 默认值  | 用途                                        |
+| ----------------------------- | ------- | ------------------------------------------- |
+| `daemon.mcp.enabled`          | `true`  | 运行 MCP 服务器。                           |
 | `daemon.mcp.injectIntoAgents` | `false` | 让 Zentlink 启动的 Agent 可以使用它的工具。 |
 
 根据 Provider 的不同，Zentlink 通过其原生工具接口或 MCP 提供工具，能力是相同的。修改注入设置后，请启动新的 Agent 或重新加载已有的 Agent。
@@ -112,7 +112,7 @@ Zentlink Agent 默认会收到完成、错误和权限通知；设置 `notifyOnF
 | 工具                     | 功能                                                                  |
 | ------------------------ | --------------------------------------------------------------------- |
 | `list_workspace_scripts` | 列出已配置的脚本及其生命周期、终端、端口、代理 URL 和健康状态元数据。 |
-| `start_workspace_script` | 通过 Zentlink 的托管启动器启动已配置的脚本。                            |
+| `start_workspace_script` | 通过 Zentlink 的托管启动器启动已配置的脚本。                          |
 | `stop_workspace_script`  | 通过受监管的终端停止正在运行的脚本。                                  |
 
 `zentlink.json` 的配置见 [Git worktree](/docs/worktrees#scripts-and-services)。

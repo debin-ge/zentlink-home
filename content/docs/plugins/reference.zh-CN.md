@@ -70,16 +70,16 @@ my-plugin/
 }
 ```
 
-| 字段           | 是否必填 | 行为                                                                                                        |
-| -------------- | -------- | ----------------------------------------------------------------------------------------------------------- |
-| `id`           | 是       | 默认的安装 ID。                                                                                             |
-| `name`         | 否       | 注册表、网站、**设置 → 插件** 中的插件行以及插件设置页标题使用的非空显示名称。没有 `name` 时显示插件 ID。   |
-| `icon`         | 否       | 插件包内 PNG 文件的相对路径。                                                                               |
-| `media`        | 否       | 包内图片或视频路径的数组，或 HTTPS URL。空数组是有效的。                                                    |
-| `description`  | 否       | 在 **设置 → 插件** 中显示在插件名称下方的非空摘要。                                                         |
+| 字段           | 是否必填 | 行为                                                                                                          |
+| -------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
+| `id`           | 是       | 默认的安装 ID。                                                                                               |
+| `name`         | 否       | 注册表、网站、**设置 → 插件** 中的插件行以及插件设置页标题使用的非空显示名称。没有 `name` 时显示插件 ID。     |
+| `icon`         | 否       | 插件包内 PNG 文件的相对路径。                                                                                 |
+| `media`        | 否       | 包内图片或视频路径的数组，或 HTTPS URL。空数组是有效的。                                                      |
+| `description`  | 否       | 在 **设置 → 插件** 中显示在插件名称下方的非空摘要。                                                           |
 | `translations` | 否       | 其他语言的展示文本，由注册表读取，Zentlink 会忽略它。见[其他语言](/docs/plugins/publishing#other-languages)。 |
 | `requirements` | 否       | 支持的 Zentlink 版本，见下文。                                                                                |
-| `build`        | 否       | 准备命令，见 CLI 参考。                                                                                     |
+| `build`        | 否       | 准备命令，见 CLI 参考。                                                                                       |
 
 路径相对于 `zentlink-plugin.json`，使用正斜杠，并且不能包含 `..` 片段。即使 `media` 在运行时 manifest 中是可选的，可视化插件的注册表展示页仍然需要一张界面图片。接受的格式和展示页要求见[图标和截图](/docs/plugins/publishing#icons-and-screenshots)。Zentlink 会校验这些引用，但不会打开本地资源或获取 URL。
 
@@ -107,10 +107,10 @@ daemon 会在安装、运行准备命令或加载插件之前检查自己的版�
 
 ### 运行时入口 {#runtime-entries}
 
-| 入口               | 运行时                  | 接收                  | 何时需要                                         |
-| ------------------ | ----------------------- | --------------------- | ------------------------------------------------ |
+| 入口               | 运行时                    | 接收                  | 何时需要                                         |
+| ------------------ | ------------------------- | --------------------- | ------------------------------------------------ |
 | `index.client.tsx` | Zentlink 应用，每个客户端 | `PluginClientContext` | 插件有任何 UI、回调、主题或附件来源时            |
-| `index.server.ts`  | daemon 子进程           | `PluginServerContext` | 插件贡献处理函数、钩子、设置持久化或 Provider 时 |
+| `index.server.ts`  | daemon 子进程             | `PluginServerContext` | 插件贡献处理函数、钩子、设置持久化或 Provider 时 |
 
 至少需要一个入口；两者都接受 `.ts` 或 `.tsx`。仍然只有旧 `index.ts` 的目录会加载失败，并指向[迁移指南](/docs/plugins/migration)。
 
@@ -209,16 +209,16 @@ SDK 根入口（`@getzentlink/plugin`）只包含共享数据、schema 和与运
 
 Zentlink 为客户端代码提供以下模块：
 
-| 模块                          | 用于                                                                                         |
-| ----------------------------- | -------------------------------------------------------------------------------------------- |
+| 模块                            | 用于                                                                                         |
+| ------------------------------- | -------------------------------------------------------------------------------------------- |
 | `@getzentlink/plugin`           | 共享数据、`defineRpc`、`defineSettings`、`defineAttachmentSource`、`RpcInput` 和 `RpcOutput` |
-| `@getzentlink/plugin/client/ui` | Zentlink UI 组件和 UI hook                                                                     |
-| `@getzentlink/plugin/client`    | 客户端贡献 context、`useZentlink`、`useRpc`、`useSettings` 和数据 hook                         |
-| `@tanstack/react-query`       | 请求状态和缓存                                                                               |
-| `react`                       | 组件和 hook                                                                                  |
-| `react/jsx-runtime`           | 编译后的 JSX                                                                                 |
-| `react-native`                | 跨平台 UI                                                                                    |
-| `zod`                         | 共享 schema                                                                                  |
+| `@getzentlink/plugin/client/ui` | Zentlink UI 组件和 UI hook                                                                   |
+| `@getzentlink/plugin/client`    | 客户端贡献 context、`useZentlink`、`useRpc`、`useSettings` 和数据 hook                       |
+| `@tanstack/react-query`         | 请求状态和缓存                                                                               |
+| `react`                         | 组件和 hook                                                                                  |
+| `react/jsx-runtime`             | 编译后的 JSX                                                                                 |
+| `react-native`                  | 跨平台 UI                                                                                    |
+| `zod`                           | 共享 schema                                                                                  |
 
 宿主拥有与之配套的 React 和渲染器版本。SDK 的 React peer 范围允许补丁版本差异，以便工具链和 Node 使用者使用；它不会改变应用固定的 React 版本，也不保证与其他宿主的渲染器兼容。
 
@@ -575,7 +575,7 @@ export default function contribute(client: PluginClientContext) {
 
 | 字段         | 含义                                                                                                                                                                                                                                                                                   |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `theme`      | 当前 Zentlink 主题的带类型 `PluginTheme` 颜色令牌。                                                                                                                                                                                                                                      |
+| `theme`      | 当前 Zentlink 主题的带类型 `PluginTheme` 颜色令牌。                                                                                                                                                                                                                                    |
 | `host`       | 所选主机的 `id` 和显示用的 `label`。                                                                                                                                                                                                                                                   |
 | `layout`     | `compact` 以及 `ios`、`android` 或 `web` 平台。                                                                                                                                                                                                                                        |
 | `params`     | 打开界面时传入的参数，键和值都是字符串。没有参数时为 `{}`。                                                                                                                                                                                                                            |
@@ -1176,15 +1176,15 @@ export function DisplaySettings() {
 }
 ```
 
-| 组件              | 属性与行为                                                                                                                    |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `SettingsSection` | 必填 `title`、`children`；可选 `info` 提示、`trailing` 内容、`testID`。负责分区的间距和标题。                                 |
-| `SettingsCard`    | `children`，可选 `testID`。负责卡片表面以及直接子元素之间的分隔线。请为映射生成的行提供稳定的 React key。                     |
-| `SettingsRow`     | 必填 `label`；可选 `hint`、`error`、`children`、`testID`。用于包裹任何自定义控件或内容。                                      |
-| `SettingsSwitch`  | 行属性，外加必填的 `value: boolean`、`onValueChange`；可选 `disabled`。                                                       |
+| 组件              | 属性与行为                                                                                                                      |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `SettingsSection` | 必填 `title`、`children`；可选 `info` 提示、`trailing` 内容、`testID`。负责分区的间距和标题。                                   |
+| `SettingsCard`    | `children`，可选 `testID`。负责卡片表面以及直接子元素之间的分隔线。请为映射生成的行提供稳定的 React key。                       |
+| `SettingsRow`     | 必填 `label`；可选 `hint`、`error`、`children`、`testID`。用于包裹任何自定义控件或内容。                                        |
+| `SettingsSwitch`  | 行属性，外加必填的 `value: boolean`、`onValueChange`；可选 `disabled`。                                                         |
 | `SettingsSelect`  | 行属性，外加必填的字符串 `value`、`options: { label, value }[]`、`onValueChange`；可选 `disabled`。使用 Zentlink 的自适应菜单。 |
-| `SettingsInput`   | 行属性，外加必填的 `onChangeText`；可选 `initialValue`、`placeholder`、`disabled`、`secureTextEntry`、`ref`。                 |
-| `SettingsAction`  | 行属性，外加必填的 `actionLabel`、`onPress`；可选 `disabled`。                                                                |
+| `SettingsInput`   | 行属性，外加必填的 `onChangeText`；可选 `initialValue`、`placeholder`、`disabled`、`secureTextEntry`、`ref`。                   |
+| `SettingsAction`  | 行属性，外加必填的 `actionLabel`、`onPress`；可选 `disabled`。                                                                  |
 
 `SettingsInput` 负责正在编辑中的文本。`initialValue` 在挂载时为它提供初始值。它的 ref 提供 `focus()`、`blur()`、`getText()` 和 `replaceText(text)`，用于显式的编程式修改。在用户保存之前，请把草稿文本保留在持久化值之外。自定义的预览和控件可以放在这些组件旁边或内部。
 
@@ -1593,7 +1593,7 @@ client.addCommandCenterItem({
 | 字段                      | 上下文         | 含义                                                                                            |
 | ------------------------- | -------------- | ----------------------------------------------------------------------------------------------- |
 | `context`                 | 全部           | 对应的判别字段。                                                                                |
-| `zentlink`                  | 全部           | 所选主机现有的 `ZentlinkApi`。                                                                    |
+| `zentlink`                | 全部           | 所选主机现有的 `ZentlinkApi`。                                                                  |
 | `rpc(contract, input)`    | 全部           | 对此安装的 daemon 端插件处理函数的带类型调用。                                                  |
 | `openScreen(input)`       | 全部           | 打开此插件注册的某个界面：`{ screenId, params? }`。                                             |
 | `workspace`               | 工作区和 Agent | 同步的工作区快照。                                                                              |
@@ -1717,7 +1717,7 @@ export default function contribute(client: PluginClientContext) {
 | `context`                                           | `"agent"` 表示运行中的 Agent，`"draft"` 表示工作区中的新 Agent，`"new-workspace"` 表示新建工作区界面。                                                                                                                                                       |
 | `prompt`、`setPrompt(text)`、`insertText(text)`     | 提示词。`insertText` 会替换选区，或在光标处插入。                                                                                                                                                                                                            |
 | `focus(options?)`                                   | 把光标放进这个 composer，准备输入，光标就位后完成。`selection: { start, end }` 放置光标或选中文本，为 `prompt` 中的偏移量，并限制在其长度内；省略时光标保持原位。参见[聚焦 composer](#focus-a-composer)。                                                    |
-| `attachments`、`addAttachment`、`removeAttachment`  | 来自[你自己的附件来源](#add-a-composer-attachment-source)的项目。其他插件和 Zentlink 自身的附件不会列出。                                                                                                                                                      |
+| `attachments`、`addAttachment`、`removeAttachment`  | 来自[你自己的附件来源](#add-a-composer-attachment-source)的项目。其他插件和 Zentlink 自身的附件不会列出。                                                                                                                                                    |
 | `agent.provider`、`model`、`mode`、`thinking`       | Agent 当前使用的配置，或草稿将要创建的配置。                                                                                                                                                                                                                 |
 | `agent.options`                                     | 当前生效的 Provider 选项，包含默认值。在草稿中：创建 Agent 时将使用的选项，包含你所做的修改。                                                                                                                                                                |
 | `agent.metadata`                                    | Agent 的[元数据](/docs/plugins/hooks#metadata)。在新建工作区中是第一个 Agent 的元数据。                                                                                                                                                                      |
@@ -1841,13 +1841,13 @@ export default function contribute(client: PluginClientContext) {
 
 `useNewWorkspace()` 返回该项所在的设置：
 
-| 字段或命令                  | 含义                                                                                                                                                                                                                                                                                                                                                                     |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `host`、`project`           | 用户的选择，分别是 `{ id, label }` 和 `{ id, name } \| null`。只读：项不能切换主机或项目。                                                                                                                                                                                                                                                                               |
-| `isolation`、`setIsolation` | `"local"` 或 `"worktree"`。无法创建 worktree 的项目读取为 `"local"`，此时 `setIsolation("worktree")` 会被拒绝。                                                                                                                                                                                                                                                          |
+| 字段或命令                  | 含义                                                                                                                                                                                                                                                                                                                                                                       |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `host`、`project`           | 用户的选择，分别是 `{ id, label }` 和 `{ id, name } \| null`。只读：项不能切换主机或项目。                                                                                                                                                                                                                                                                                 |
+| `isolation`、`setIsolation` | `"local"` 或 `"worktree"`。无法创建 worktree 的项目读取为 `"local"`，此时 `setIsolation("worktree")` 会被拒绝。                                                                                                                                                                                                                                                            |
 | `baseRef`、`setBaseRef`     | 新 worktree 的起点：`{ type: "branch", name }`、`{ type: "change-request", number }`，默认值未知时为 `null`。分支的 `name` 是创建时实际使用的完整 ref，例如 `refs/remotes/origin/main`，所以 `setBaseRef(newWorkspace.baseRef)` 不会改变任何内容。`setBaseRef` 接受 Base 选择器提供的任何 ref，或一个裸分支名，Zentlink 会按其他地方一贯的方式解析。未选择项目时会被拒绝。 |
 | `branch`、`setBranch`       | 新 worktree 所创建的分支名称。`null` 表示由 Zentlink 选择名称。隔离为本地或起点为变更请求时会保留该值，它为任何新建分支的 worktree 命名，起点可以是默认基线或所选分支；检出已有分支或变更请求的 worktree 不适用。                                                                                                                                                          |
-| `metadata`、`setMetadata`   | 所创建工作区的[元数据](/docs/plugins/hooks#metadata)，而不是第一个 Agent 的元数据。顶层键替换，`null` 删除该键。主机不支持元数据时以 “Update the host to use metadata.” 拒绝。                                                                                                                                                                                           |
+| `metadata`、`setMetadata`   | 所创建工作区的[元数据](/docs/plugins/hooks#metadata)，而不是第一个 Agent 的元数据。顶层键替换，`null` 删除该键。主机不支持元数据时以 “Update the host to use metadata.” 拒绝。                                                                                                                                                                                             |
 
 命令遵循 [Composer 项](#composer-items)的规则：每个命令都按界面运行时的状态执行，所以 `await newWorkspace.setBranch(name)` 之后再调用 `newWorkspace.setMetadata(patch)` 会同时生效，命令的 Promise 在更改生效后完成。命令从组件的第一个 effect 起即可使用，包括挂载时的 effect。载荷是 JSON 值。你的项针对某一台主机上的某一个项目挂载。用户更改其中任何一个时，Zentlink 会重新挂载你的项并清除 `branch` 和 `metadata`，因此上一个项目的状态和 `Combobox` 结果不会保留；在挂载 effect 中做初始化的项会针对新项目再次初始化。在其项目或主机已被离开之后才调用的命令（例如用户切换项目时被放弃的查询最终返回）会以 "The New workspace screen moved to another project or host; this item belongs to the previous one." 拒绝，并且不做任何更改；为新项目挂载的项不受影响。`host`、`project`、`baseRef` 和 `metadata` 是冻结的。界面创建工作区期间会被锁定：你的字段显示为禁用，所有命令都会以 "The New workspace screen is locked while the workspace is being created." 拒绝。返回 Promise 的回调在完成之前会让控件保持禁用，被拒绝时会以错误提示向用户显示。
 
@@ -2085,7 +2085,7 @@ export function HostAgents({ theme }: Pick<PluginSurfaceProps, "theme">): ReactE
 
 | 摘要字段   | 类型或取值                                                   | 含义                                          |
 | ---------- | ------------------------------------------------------------ | --------------------------------------------- |
-| `serverId` | `string`                                                     | 传给 `getZentlinkClient` 的 ID。                |
+| `serverId` | `string`                                                     | 传给 `getZentlinkClient` 的 ID。              |
 | `label`    | `string`                                                     | 主机的显示名称。                              |
 | `status`   | `"idle"`、`"connecting"`、`"online"`、`"offline"`、`"error"` | 当前应用的连接状态。SDK 调用需要 `"online"`。 |
 
@@ -2505,7 +2505,7 @@ daemon 级别的 **启用插件** 开关位于 **设置 → 插件** 下。只�
 
 | 症状                                                                  | 检查                                                                                                                           |
 | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `This plugin was made for an older version of Zentlink`                 | 目录中只有 `index.ts` 入口。请按照[迁移指南](/docs/plugins/migration)操作。                                                    |
+| `This plugin was made for an older version of Zentlink`               | 目录中只有 `index.ts` 入口。请按照[迁移指南](/docs/plugins/migration)操作。                                                    |
 | `Plugin entry points are missing`                                     | 不存在名称完全一致的 `index.client.tsx` 或 `index.server.ts`。                                                                 |
 | `server-only module cannot be imported into the plugin client bundle` | 客户端代码导入了 `server/`。把这部分工作移到 RPC 之后，并从 `shared/` 导入它的契约。                                           |
 | `client-only module cannot be imported into the plugin server bundle` | 服务端代码导入了 `client/`。改为从 `index.client.tsx` 注册该贡献。                                                             |
@@ -2513,5 +2513,5 @@ daemon 级别的 **启用插件** 开关位于 **设置 → 插件** 下。只�
 | 侧边栏项缺失                                                          | 确认插件处于 `running` 状态，该项没有在 **设置 → 侧边栏** 中被隐藏，它的组件没有抛出错误，并且客户端连接的是该安装所在的主机。 |
 | 客户端模块不可用                                                      | 只导入上面列出的、由宿主提供的客户端模块。                                                                                     |
 | RPC 被拒绝                                                            | 检查两个 Zod schema 以及 daemon 端处理函数的错误。                                                                             |
-| 重新加载失败                                                          | 读取 `zentlink plugin ls` 和 `zentlink plugin logs <id>`，修复源代码错误后再重新加载；Zentlink 不会恢复之前的插件包。                |
-| 插件意外退出                                                          | 读取 `zentlink plugin logs <id>`，查看保留的初始化、清理、stderr 以及最终崩溃的输出。                                            |
+| 重新加载失败                                                          | 读取 `zentlink plugin ls` 和 `zentlink plugin logs <id>`，修复源代码错误后再重新加载；Zentlink 不会恢复之前的插件包。          |
+| 插件意外退出                                                          | 读取 `zentlink plugin logs <id>`，查看保留的初始化、清理、stderr 以及最终崩溃的输出。                                          |

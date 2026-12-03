@@ -89,8 +89,8 @@ zentlink --host <host:port> provider diagnostic <provider> --json
 
 桌面应用日志位置：
 
-| 平台    | 路径                             |
-| ------- | -------------------------------- |
+| 平台    | 路径                               |
+| ------- | ---------------------------------- |
 | macOS   | `~/Library/Logs/Zentlink/main.log` |
 | Linux   | `~/.config/Zentlink/logs/main.log` |
 | Windows | `%APPDATA%\Zentlink\logs\main.log` |

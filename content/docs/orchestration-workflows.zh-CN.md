@@ -89,7 +89,7 @@ Agent 会按这个节奏继续任务。如果希望每次运行都使用新的 A
 
 打开 Composer 附近的 **Subagent** 面板查看委派出去的工作。
 
-|          | Zentlink 子 Agent                      | Provider 原生子 Agent          |
+|          | Zentlink 子 Agent                    | Provider 原生子 Agent          |
 | -------- | ------------------------------------ | ------------------------------ |
 | Provider | 任意已配置的 Provider                | 在父 Provider 自己的体系内选择 |
 | 工作区   | 当前或显式选择的工作区               | 由 Provider 管理               |

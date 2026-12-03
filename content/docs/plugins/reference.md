@@ -73,16 +73,16 @@ The required root manifest is `zentlink-plugin.json`:
 }
 ```
 
-| Field          | Required | Behavior                                                                                                                                             |
-| -------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`           | Yes      | Default installation ID.                                                                                                                             |
+| Field          | Required | Behavior                                                                                                                                               |
+| -------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `id`           | Yes      | Default installation ID.                                                                                                                               |
 | `name`         | No       | Non-empty display name for the registry, the website, your row in **Settings → Plugins**, and your settings header. Without it, Zentlink shows the ID. |
-| `icon`         | No       | Relative path to a PNG inside the plugin package.                                                                                                    |
-| `media`        | No       | Array of image or video paths inside the package, or HTTPS URLs. An empty array is valid.                                                            |
-| `description`  | No       | Non-empty summary shown below the plugin name in **Settings → Plugins**.                                                                             |
+| `icon`         | No       | Relative path to a PNG inside the plugin package.                                                                                                      |
+| `media`        | No       | Array of image or video paths inside the package, or HTTPS URLs. An empty array is valid.                                                              |
+| `description`  | No       | Non-empty summary shown below the plugin name in **Settings → Plugins**.                                                                               |
 | `translations` | No       | Listing text in other languages, read by the registry and ignored by Zentlink. See [other languages](/docs/plugins/publishing#other-languages).        |
 | `requirements` | No       | Supported Zentlink versions, described below.                                                                                                          |
-| `build`        | No       | Preparation commands, described in the CLI reference.                                                                                                |
+| `build`        | No       | Preparation commands, described in the CLI reference.                                                                                                  |
 
 Paths are relative to `zentlink-plugin.json`, use forward slashes, and cannot contain `..`
 segments. Registry listings for visual plugins require an interface image even though `media` is
@@ -128,10 +128,10 @@ and cannot show this new diagnostic.
 
 ### Runtime entries
 
-| Entry              | Runtime                | Receives              | Required                                                                        |
-| ------------------ | ---------------------- | --------------------- | ------------------------------------------------------------------------------- |
+| Entry              | Runtime                  | Receives              | Required                                                                        |
+| ------------------ | ------------------------ | --------------------- | ------------------------------------------------------------------------------- |
 | `index.client.tsx` | Zentlink app, per client | `PluginClientContext` | When the plugin has any UI, callback, theme, or attachment source               |
-| `index.server.ts`  | Daemon subprocess      | `PluginServerContext` | When the plugin contributes handlers, hooks, settings persistence, or providers |
+| `index.server.ts`  | Daemon subprocess        | `PluginServerContext` | When the plugin contributes handlers, hooks, settings persistence, or providers |
 
 At least one entry is required; both accept `.ts` or `.tsx`. A directory that still has only the
 old `index.ts` fails to load and points at the [migration guide](/docs/plugins/migration).
@@ -241,16 +241,16 @@ dependencies. `/client/host` is private to the app host; plugins cannot import i
 
 Zentlink provides these modules to client code:
 
-| Module                        | Use it for                                                                                        |
-| ----------------------------- | ------------------------------------------------------------------------------------------------- |
+| Module                          | Use it for                                                                                        |
+| ------------------------------- | ------------------------------------------------------------------------------------------------- |
 | `@getzentlink/plugin`           | Shared data, `defineRpc`, `defineSettings`, `defineAttachmentSource`, `RpcInput`, and `RpcOutput` |
-| `@getzentlink/plugin/client/ui` | Zentlink UI components and UI hooks                                                                 |
-| `@getzentlink/plugin/client`    | Client contribution contexts, `useZentlink`, `useRpc`, `useSettings`, and data hooks                |
-| `@tanstack/react-query`       | Request state and caching                                                                         |
-| `react`                       | Components and hooks                                                                              |
-| `react/jsx-runtime`           | Compiled JSX                                                                                      |
-| `react-native`                | Cross-platform UI                                                                                 |
-| `zod`                         | Shared schemas                                                                                    |
+| `@getzentlink/plugin/client/ui` | Zentlink UI components and UI hooks                                                               |
+| `@getzentlink/plugin/client`    | Client contribution contexts, `useZentlink`, `useRpc`, `useSettings`, and data hooks              |
+| `@tanstack/react-query`         | Request state and caching                                                                         |
+| `react`                         | Components and hooks                                                                              |
+| `react/jsx-runtime`             | Compiled JSX                                                                                      |
+| `react-native`                  | Cross-platform UI                                                                                 |
+| `zod`                           | Shared schemas                                                                                    |
 
 The host owns its paired React and renderer versions. The SDK's React peer range permits patch
 versions for tooling and Node consumers; it does not change the app's pinned React version or
@@ -705,7 +705,7 @@ export default function contribute(client: PluginClientContext) {
 
 | Field        | Meaning                                                                                                                                                                                                                                                                                                                           |
 | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `theme`      | Typed `PluginTheme` color tokens for the active Zentlink theme.                                                                                                                                                                                                                                                                     |
+| `theme`      | Typed `PluginTheme` color tokens for the active Zentlink theme.                                                                                                                                                                                                                                                                   |
 | `host`       | Selected host `id` and display `label`.                                                                                                                                                                                                                                                                                           |
 | `layout`     | `compact` and the `ios`, `android`, or `web` platform.                                                                                                                                                                                                                                                                            |
 | `params`     | The params the screen was opened with, as string keys and values. `{}` when none.                                                                                                                                                                                                                                                 |
@@ -1419,15 +1419,15 @@ export function DisplaySettings() {
 }
 ```
 
-| Component         | Props and behavior                                                                                                                        |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `SettingsSection` | Required `title`, `children`; optional `info` tooltip, `trailing` content, `testID`. Own section spacing and headings.                    |
-| `SettingsCard`    | `children`, optional `testID`. Owns the card surface and dividers between direct children. Give mapped rows stable React keys.            |
-| `SettingsRow`     | Required `label`; optional `hint`, `error`, `children`, `testID`. Wrap any custom control or content.                                     |
-| `SettingsSwitch`  | Row props plus required `value: boolean`, `onValueChange`; optional `disabled`.                                                           |
+| Component         | Props and behavior                                                                                                                          |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SettingsSection` | Required `title`, `children`; optional `info` tooltip, `trailing` content, `testID`. Own section spacing and headings.                      |
+| `SettingsCard`    | `children`, optional `testID`. Owns the card surface and dividers between direct children. Give mapped rows stable React keys.              |
+| `SettingsRow`     | Required `label`; optional `hint`, `error`, `children`, `testID`. Wrap any custom control or content.                                       |
+| `SettingsSwitch`  | Row props plus required `value: boolean`, `onValueChange`; optional `disabled`.                                                             |
 | `SettingsSelect`  | Row props plus required string `value`, `options: { label, value }[]`, `onValueChange`; optional `disabled`. Uses Zentlink's adaptive menu. |
-| `SettingsInput`   | Row props plus required `onChangeText`; optional `initialValue`, `placeholder`, `disabled`, `secureTextEntry`, `ref`.                     |
-| `SettingsAction`  | Row props plus required `actionLabel`, `onPress`; optional `disabled`.                                                                    |
+| `SettingsInput`   | Row props plus required `onChangeText`; optional `initialValue`, `placeholder`, `disabled`, `secureTextEntry`, `ref`.                       |
+| `SettingsAction`  | Row props plus required `actionLabel`, `onPress`; optional `disabled`.                                                                      |
 
 `SettingsInput` owns in-progress text. `initialValue` seeds it when mounted. Its ref exposes
 `focus()`, `blur()`, `getText()`, and `replaceText(text)` for explicit programmatic changes.
@@ -1906,7 +1906,7 @@ Every callback receives:
 | Field                     | Context             | Meaning                                                                                                         |
 | ------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `context`                 | All                 | Matching discriminator.                                                                                         |
-| `zentlink`                  | All                 | Selected host's existing `ZentlinkApi`.                                                                           |
+| `zentlink`                | All                 | Selected host's existing `ZentlinkApi`.                                                                         |
 | `rpc(contract, input)`    | All                 | Typed call to this installation's daemon-side plugin handler.                                                   |
 | `openScreen(input)`       | All                 | Opens one of this plugin's registered screens: `{ screenId, params? }`.                                         |
 | `workspace`               | Workspace and agent | Synchronous workspace snapshot.                                                                                 |
@@ -2036,7 +2036,7 @@ export default function contribute(client: PluginClientContext) {
 | `context`                                           | `"agent"` for a running agent, `"draft"` for a new agent in a workspace, `"new-workspace"` for the New workspace screen.                                                                                                                                                                                  |
 | `prompt`, `setPrompt(text)`, `insertText(text)`     | The prompt. `insertText` replaces the selection or inserts at the cursor.                                                                                                                                                                                                                                 |
 | `focus(options?)`                                   | Puts the cursor in this composer, ready to type, and resolves when it is there. `selection: { start, end }` places the cursor or selects text, as offsets into `prompt` clamped to its length; omit it to keep the cursor where it is. See [focus a composer](#focus-a-composer).                         |
-| `attachments`, `addAttachment`, `removeAttachment`  | Items from [your own attachment sources](#add-a-composer-attachment-source). Attachments from other plugins and Zentlink's own are not listed.                                                                                                                                                              |
+| `attachments`, `addAttachment`, `removeAttachment`  | Items from [your own attachment sources](#add-a-composer-attachment-source). Attachments from other plugins and Zentlink's own are not listed.                                                                                                                                                            |
 | `agent.provider`, `model`, `mode`, `thinking`       | What the agent runs with, or what the draft will create.                                                                                                                                                                                                                                                  |
 | `agent.options`                                     | The provider options in effect, defaults included. In a draft: the options the agent will be created with, including your changes.                                                                                                                                                                        |
 | `agent.metadata`                                    | The agent's [metadata](/docs/plugins/hooks#metadata). In New workspace, the first agent's.                                                                                                                                                                                                                |
@@ -2207,13 +2207,13 @@ export default function contribute(client: PluginClientContext) {
 
 `useNewWorkspace()` returns the setup the item sits in:
 
-| Field or command            | Meaning                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `host`, `project`           | The user's choices, `{ id, label }` and `{ id, name } \| null`. Read-only: an item cannot switch host or project.                                                                                                                                                                                                                                                                                                                                      |
-| `isolation`, `setIsolation` | `"local"` or `"worktree"`. A project that cannot make worktrees reads `"local"`, and `setIsolation("worktree")` rejects.                                                                                                                                                                                                                                                                                                                               |
+| Field or command            | Meaning                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `host`, `project`           | The user's choices, `{ id, label }` and `{ id, name } \| null`. Read-only: an item cannot switch host or project.                                                                                                                                                                                                                                                                                                                                        |
+| `isolation`, `setIsolation` | `"local"` or `"worktree"`. A project that cannot make worktrees reads `"local"`, and `setIsolation("worktree")` rejects.                                                                                                                                                                                                                                                                                                                                 |
 | `baseRef`, `setBaseRef`     | What a new worktree starts from: `{ type: "branch", name }`, `{ type: "change-request", number }`, or `null` until the default is known. A branch's `name` is the exact ref creation uses, such as `refs/remotes/origin/main`, so `setBaseRef(newWorkspace.baseRef)` changes nothing. `setBaseRef` takes any ref the Base picker offers, or a bare branch name, which Zentlink resolves as it does anywhere else. It rejects while no project is chosen. |
 | `branch`, `setBranch`       | The name of the branch a new worktree is created on. `null` lets Zentlink pick one. It is kept while isolation is local or the base is a change request, and it names the new branch of any worktree that cuts one, from the default base or a chosen branch. It does not apply to a worktree that checks out an existing branch or change request.                                                                                                      |
-| `metadata`, `setMetadata`   | The created workspace's [metadata](/docs/plugins/hooks#metadata), not the first agent's. Top-level keys replace; `null` removes a key. Rejects on a host that does not support metadata with "Update the host to use metadata."                                                                                                                                                                                                                        |
+| `metadata`, `setMetadata`   | The created workspace's [metadata](/docs/plugins/hooks#metadata), not the first agent's. Top-level keys replace; `null` removes a key. Rejects on a host that does not support metadata with "Update the host to use metadata."                                                                                                                                                                                                                          |
 
 Commands follow the [composer item](#composer-items) rules: each one acts on the screen's state
 when it runs, so `await newWorkspace.setBranch(name)` followed by `newWorkspace.setMetadata(patch)`
@@ -2474,7 +2474,7 @@ labels, or statuses change.
 
 | Summary field | Type or values                                               | Meaning                                                      |
 | ------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| `serverId`    | `string`                                                     | ID to pass to `getZentlinkClient`.                             |
+| `serverId`    | `string`                                                     | ID to pass to `getZentlinkClient`.                           |
 | `label`       | `string`                                                     | Host's display name.                                         |
 | `status`      | `"idle"`, `"connecting"`, `"online"`, `"offline"`, `"error"` | Current app connection status. SDK calls require `"online"`. |
 
@@ -2484,14 +2484,14 @@ on the target daemon. Acquire the API when performing an action to use the curre
 
 | Event or condition                                                                       | Result and caller action                                                                                                                                        |
 | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Unknown host ID                                                                          | Throws `Unknown Zentlink host: <id>`; never falls through to another host.                                                                                        |
-| Host is not online                                                                       | Throws `Zentlink host is disconnected: <id>`, including calls through a retained API. Retry when online.                                                          |
+| Unknown host ID                                                                          | Throws `Unknown Zentlink host: <id>`; never falls through to another host.                                                                                      |
+| Host is not online                                                                       | Throws `Zentlink host is disconnected: <id>`, including calls through a retained API. Retry when online.                                                        |
 | Same connection reconnects                                                               | Retained APIs remain usable after reconnection; observations resume automatically.                                                                              |
-| Connection settings change or the app switches connections, including automatic failover | The old API is released. Call `getZentlinkClient(serverId)` again and recreate subscriptions.                                                                     |
+| Connection settings change or the app switches connections, including automatic failover | The old API is released. Call `getZentlinkClient(serverId)` again and recreate subscriptions.                                                                   |
 | Host is removed                                                                          | Its API is released; the removed ID is unknown.                                                                                                                 |
 | `client.dispose()`                                                                       | Releases that API and its observations. A later getter call returns a fresh API over the app connection. Disposing the old API again leaves the new API usable. |
 | Originating plugin unloads                                                               | All its borrowed APIs and observations are released, including those targeting other hosts. Retained handles cannot outlive the installation.                   |
-| Surface host selection changes                                                           | `useZentlink()` follows the selected host. An explicitly acquired API keeps its original target.                                                                  |
+| Surface host selection changes                                                           | `useZentlink()` follows the selected host. An explicitly acquired API keeps its original target.                                                                |
 
 You can also release individual subscriptions through the normal SDK API.
 
@@ -2934,7 +2934,7 @@ Use `zentlink plugin ls` to read the current status and error.
 
 | Symptom                                                               | Check                                                                                                                                              |
 | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `This plugin was made for an older version of Zentlink`                 | The directory has only an `index.ts` entry. Follow the [migration guide](/docs/plugins/migration).                                                 |
+| `This plugin was made for an older version of Zentlink`               | The directory has only an `index.ts` entry. Follow the [migration guide](/docs/plugins/migration).                                                 |
 | `Plugin entry points are missing`                                     | Neither `index.client.tsx` nor `index.server.ts` exists with that exact name.                                                                      |
 | `server-only module cannot be imported into the plugin client bundle` | Client code imports `server/`. Move the work behind an RPC and import its contract from `shared/`.                                                 |
 | `client-only module cannot be imported into the plugin server bundle` | Server code imports `client/`. Register that contribution from `index.client.tsx` instead.                                                         |
@@ -2942,5 +2942,5 @@ Use `zentlink plugin ls` to read the current status and error.
 | Sidebar item is missing                                               | The plugin is `running`, the item is not hidden in Settings > Sidebar, its component does not throw, and the client is on the installation's host. |
 | Client module is unavailable                                          | Import only the host-provided client modules listed above.                                                                                         |
 | RPC rejects                                                           | Check both Zod schemas and the daemon-side handler error.                                                                                          |
-| Reload fails                                                          | Read `zentlink plugin ls` and `zentlink plugin logs <id>`, fix the source error, then reload; Zentlink does not restore the previous bundle.             |
-| Plugin exits unexpectedly                                             | Read `zentlink plugin logs <id>` for retained initialization, cleanup, stderr, and final crash output.                                               |
+| Reload fails                                                          | Read `zentlink plugin ls` and `zentlink plugin logs <id>`, fix the source error, then reload; Zentlink does not restore the previous bundle.       |
+| Plugin exits unexpectedly                                             | Read `zentlink plugin logs <id>` for retained initialization, cleanup, stderr, and final crash output.                                             |

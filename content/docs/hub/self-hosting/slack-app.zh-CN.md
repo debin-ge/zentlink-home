@@ -43,8 +43,8 @@ Apps 指南会给出一份 webhook manifest，并要求填写 App ID、Client ID
 
 Slack 调用：
 
-| Provider 设置 | Hub URL                                                |
-| ------------- | ------------------------------------------------------ |
+| Provider 设置 | Hub URL                                                  |
+| ------------- | -------------------------------------------------------- |
 | Redirect URL  | `<ZENTLINK_HUB_APP_URL>/api/integrations/slack/callback` |
 | Request URL   | `<ZENTLINK_HUB_APP_URL>/api/integrations/slack/events`   |
 

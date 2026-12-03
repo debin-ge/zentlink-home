@@ -50,10 +50,10 @@ v0.1.92-beta.3
 
 ### 如何加入测试版渠道 {#how-to-join-the-beta-channel}
 
-| 平台          | 获取测试版的方式                                                                                   |
-| ------------- | -------------------------------------------------------------------------------------------------- |
-| iOS 和 iPadOS | 加入 [Zentlink TestFlight 测试版](https://testflight.apple.com/join/Y5HpSQjJ)。                      |
-| 桌面端        | 打开 **设置 → 关于**，在 **发布通道** 下选择 **Beta**。                                            |
+| 平台          | 获取测试版的方式                                                                                       |
+| ------------- | ------------------------------------------------------------------------------------------------------ |
+| iOS 和 iPadOS | 加入 [Zentlink TestFlight 测试版](https://testflight.apple.com/join/ZEMkTf5U)。                        |
+| 桌面端        | 打开 **设置 → 关于**，在 **发布通道** 下选择 **Beta**。                                                |
 
 在桌面应用中选择 **Beta** 后，应用就会检查测试版更新。
 
@@ -61,7 +61,7 @@ v0.1.92-beta.3
 
 桌面端版本和 CLI 通常最先提供。App Store 和 Play Store 的版本需要经过审核，可能会滞后。
 
-App Store 和 Play Store 的商店页面只提供稳定版构建。在 iOS 上，[TestFlight 测试版](https://testflight.apple.com/join/Y5HpSQjJ)就是测试版渠道。每个测试版都会在通过 Apple 的测试版审核后上传到 TestFlight，稳定版也会上传到那里，所以 TestFlight 测试者始终使用最新构建。
+App Store 和 Play Store 的商店页面只提供稳定版构建。在 iOS 上，[TestFlight 测试版](https://testflight.apple.com/join/ZEMkTf5U)就是测试版渠道。每个测试版都会在通过 Apple 的测试版审核后上传到 TestFlight，稳定版也会上传到那里，所以 TestFlight 测试者始终使用最新构建。
 
 ## 出现问题怎么办 {#what-to-do-if-something-breaks}
 

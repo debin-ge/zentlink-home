@@ -91,8 +91,8 @@ This login-shell step runs on macOS and Linux. On Windows, Zentlink uses the env
 
 Desktop app log location:
 
-| Platform | Path                             |
-| -------- | -------------------------------- |
+| Platform | Path                               |
+| -------- | ---------------------------------- |
 | macOS    | `~/Library/Logs/Zentlink/main.log` |
 | Linux    | `~/.config/Zentlink/logs/main.log` |
 | Windows  | `%APPDATA%\Zentlink\logs\main.log` |

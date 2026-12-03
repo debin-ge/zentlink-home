@@ -461,7 +461,7 @@ interface AgentToolResult {
 | Execution context | Value                                                                                               |
 | ----------------- | --------------------------------------------------------------------------------------------------- |
 | `agent`           | Calling agent as a `PluginHookAgent`, including `id`, `workspaceId`, `provider`, `cwd`, and `title` |
-| `zentlink`          | SDK connected to this daemon                                                                        |
+| `zentlink`        | SDK connected to this daemon                                                                        |
 | `signal`          | Abort signal for this tool call; pass it to file operations or external requests                    |
 
 `execute` runs in the plugin process. Closures and the original Zod schema stay there; only tool
@@ -483,9 +483,9 @@ tool or another plugin's tool on the same agent fails the session open and names
 A duplicate name within one plugin also fails the session open. Agents the callback does not
 target are unaffected.
 
-| Change                                                        | When the agent receives it                                                                                                                                                                                  |
-| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Start, stop, or reload a plugin declaring `agent.open.before` | Open sessions become stale. Each reopens before its next idle prompt; a running turn continues without interruption. The next prompt after that reopen reuses the session.                                  |
+| Change                                                        | When the agent receives it                                                                                                                                                                                    |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Start, stop, or reload a plugin declaring `agent.open.before` | Open sessions become stale. Each reopens before its next idle prompt; a running turn continues without interruption. The next prompt after that reopen reuses the session.                                    |
 | Change which agents the callback targets                      | Run `zentlink plugin reload agent-tools` after editing this example, then send the agent a prompt when it is idle.                                                                                            |
 | Apply immediately                                             | Call `await zentlink.agents.ref(id).reload({ requestId: "reload-notes" })`. `requestId` is optional. This reopens the provider session, reruns hooks with `reason: "refresh"`, and interrupts a running turn. |
 | Read the current snapshot                                     | Call `await zentlink.agents.ref(id).refresh()`. This reads state without reopening the session.                                                                                                               |
@@ -667,7 +667,7 @@ replaces that scope's prior value.
 
 | Contract                           | Behavior                                                                                                         |
 | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `context.zentlink`                   | Existing SDK connected to this daemon                                                                            |
+| `context.zentlink`                 | Existing SDK connected to this daemon                                                                            |
 | `context.signal`                   | Aborted on invocation timeout or plugin stop; pass to external requests                                          |
 | Input data                         | Detached snapshot; change state through returned requests or SDK commands                                        |
 | Registration result                | Idempotent remover, e.g. `const remove = server.addHook(...); remove();`                                         |
