@@ -69,7 +69,16 @@ npm run sync     # 从旁边的仓库更新文档和插件数据
 
 ## 部署
 
-这是单页应用，`/plugins`、`/docs/...` 这些地址都要回落到 `index.html`：
+推送到 `main` 后，Image 工作流（`.github/workflows/image.yml`）会构建镜像 `ghcr.io/debin-ge/zentlink-home`（`linux/amd64`、`linux/arm64`），发布 `latest` 和 `sha-<提交前 12 位>` 两个 tag。镜像里是 `dist/` 和一个监听 80 端口的 Caddy，配置见本仓库的 `Caddyfile`。服务器上由 `zentlink-deploy` 的 `home` 服务运行它，上线和回滚见那个仓库 README 的「官网」一节。
+
+本地验证镜像：
+
+```bash
+docker build -t zentlink-home .
+docker run --rm -p 8080:80 zentlink-home   # http://localhost:8080
+```
+
+这是单页应用，`/plugins`、`/docs/...` 这些地址都要回落到 `index.html`。镜像自带的 `Caddyfile` 已经处理；部署到其他地方时：
 
 - Cloudflare Pages、Netlify：已带 `public/_redirects`，不用额外配置。
 - Caddy：`try_files {path} /index.html`

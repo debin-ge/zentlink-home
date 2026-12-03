@@ -1,0 +1,86 @@
+name: Image
+
+# Builds the website image for linux/amd64 and linux/arm64 and publishes it to
+# GHCR, where zentlink-deploy's home service pulls it. Every push to main
+# publishes; start it by hand from the Actions tab to publish another branch.
+#
+# Tags:
+#   zentlink-home:sha-<commit>   never moves; pin it in .env to roll back
+#   zentlink-home:latest         the newest build of main
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: image-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  IMAGE: ghcr.io/debin-ge/zentlink-home
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Resolve tags
+        id: tags
+        run: |
+          set -euo pipefail
+          {
+            echo "tags<<EOF"
+            echo "${IMAGE}:sha-${GITHUB_SHA::12}"
+            [[ "${GITHUB_REF}" != refs/heads/main ]] || echo "${IMAGE}:latest"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      # The Dockerfile builds on the runner's own platform and only copies files
+      # into each target image, so no emulator is needed.
+      - uses: docker/setup-buildx-action@v4
+
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v7
+        id: build
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+          tags: ${{ steps.tags.outputs.tags }}
+          push: true
+          pull: true
+          provenance: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Record what was published
+        env:
+          TAGS: ${{ steps.tags.outputs.tags }}
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          set -euo pipefail
+          {
+            echo "### Website image"
+            echo
+            echo "Tags:"
+            while IFS= read -r tag; do [ -n "$tag" ] && echo "- \`$tag\`"; done <<< "$TAGS"
+            echo
+            echo "Immutable reference: \`${IMAGE}@${DIGEST}\`"
+            echo
+            echo "On the server: \`docker compose pull home && docker compose up -d home\`"
+          } >> "$GITHUB_STEP_SUMMARY"
