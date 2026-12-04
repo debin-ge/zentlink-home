@@ -17,6 +17,27 @@ export const links = {
   hubActivity: "/docs/hub/activity",
   connectivity: "/docs/connectivity",
   providers: "/docs/supported-providers",
+  gettingStarted: "/docs",
+  pairRelay: "/docs/connectivity#zentlink-relay",
+  tailscale: "/docs/connectivity#tailscale",
+  connectivityHelp: "/docs/connectivity#troubleshooting",
+  securityDocs: "/docs/security",
+  voiceDocs: "/docs/voice",
+  updatesDocs: "/docs/updates",
+  betaChannel: "/docs/updates#beta-channel",
+  troubleshooting: "/docs/troubleshooting",
+  privacy: "/privacy",
+  privacyMobile: "/privacy#zentlink-mobile-app",
+  support: "/support",
+};
+
+/**
+ * How to reach the developer who runs Zentlink: support, privacy requests and security reports.
+ * The privacy policy (/privacy, where the Markdown writes it as {{email}}) and the support page
+ * (/support) both read it from here, and App Store Connect links to both pages.
+ */
+export const contact = {
+  email: "mrgedebin@gmail.com",
 };
 
 const zh = {
@@ -187,8 +208,83 @@ const zh = {
       { title: "产品", links: [["文档", "docs"], ["插件", "plugins"], ["Hub", "hub"], ["许可证", "license"]] },
       { title: "开发者", links: [["MCP", "mcpDocs"], ["插件开发", "pluginDocs"], ["所有 Provider", "providers"]] },
       { title: "下载", links: [["全部平台", "download"]] },
+      { title: "帮助", links: [["获取支持", "support"], ["隐私政策", "privacy"]] },
     ],
     rights: "Zentlink 以 Apache 2.0 许可发布。",
+  },
+  privacyPage: {
+    updated: (y: number, m: number, d: number) => `最后更新：${y} 年 ${m} 月 ${d} 日`,
+  },
+  supportPage: {
+    title: "帮助与支持",
+    intro: "Zentlink iOS 应用的设置、连接和常见问题。找不到答案时，直接给我们写邮件。",
+    contact: {
+      title: "联系我们",
+      body: "关于应用的问题、错误报告和隐私请求，都可以发到这个邮箱。",
+    },
+    setup: {
+      title: "设置应用",
+      body: "iOS 应用是一个客户端。Agent 运行在你电脑或服务器上的 daemon 里，应用连接到这个 daemon。",
+      steps: [
+        { name: "在电脑上安装 Zentlink", body: "桌面应用自带 daemon，并会自动启动它。", link: "快速上手" },
+        {
+          name: "配对手机",
+          body: "在桌面应用中打开「设置 → 你的主机 → 配对设备」，选择「启用中继」，然后用手机上的 Zentlink 扫描二维码，或粘贴配对链接。",
+          link: "通过中继连接",
+        },
+        {
+          name: "或者直接连接",
+          body: "两台设备都连上 Tailscale 后，在手机应用的「设置 → 添加主机 → 直接连接」里填写 daemon 机器的 Tailscale IP。",
+          link: "通过 Tailscale 连接",
+        },
+      ],
+      more: "更多指南",
+      docs: [
+        ["安全模型", "securityDocs"],
+        ["语音", "voiceDocs"],
+        ["更新与测试版", "updatesDocs"],
+        ["常见问题排查", "troubleshooting"],
+      ],
+    },
+    faq: {
+      title: "iOS 应用常见问题",
+      items: [
+        {
+          q: "应用连不上我的电脑",
+          a: "先在那台机器上运行 zentlink daemon status，确认 daemon 正在运行。中继在你启用之前是关闭的，需要在「设置 → 你的主机 → 配对设备」里选择「启用中继」。直接连接或通过 Tailscale 连接时，daemon 默认只监听 127.0.0.1:9368，手机访问不到，需要把它改为监听 Tailscale IP；还要确认两台设备都连着 Tailscale。daemon 设置了密码的话，在直接连接的设置界面输入。",
+          link: { label: "连接故障排查", key: "connectivityHelp" },
+        },
+        {
+          q: "通过中继连接安全吗？",
+          a: "手机和 daemon 之间的所有流量都经过端到端加密。中继只能看到 IP 地址、时间、消息大小和会话 ID，无法读取消息内容，也无法伪造消息。配对二维码和配对链接要像密码一样保管，不要公开分享。",
+          link: { label: "安全模型", key: "securityDocs" },
+        },
+        {
+          q: "收不到通知",
+          a: "先在 iOS 设置里确认允许 Zentlink 发送通知。通知由你所连接的 daemon 在 Agent 完成或需要你处理时发出，经 Expo 的推送服务和 Apple 推送通知服务送达，所以发送通知时那台 daemon 需要在运行。",
+          link: { label: "通知会发送哪些内容", key: "privacyMobile" },
+        },
+        {
+          q: "语音口述不工作，或识别不了英语以外的语言",
+          a: "先在 iOS 设置里允许 Zentlink 使用麦克风。语音由你所连接的 daemon 转写。口述默认开启，语音模式要在「设置 → 语音」里打开。默认的本地模型只支持英语，要识别其他语言，请在「设置 → 语音」里换成多语言模型，例如支持 99 种语言的 whisper-base。",
+          link: { label: "语音文档", key: "voiceDocs" },
+        },
+        {
+          q: "怎么提前用上新版本？",
+          a: "加入 Zentlink 的 TestFlight 测试版。App Store 只提供稳定版；测试版通过 Apple 的测试版审核后上传到 TestFlight，稳定版也会上传，所以测试用户始终在最新版本上。",
+          link: { label: "更新与测试版", key: "betaChannel" },
+        },
+      ],
+    },
+    security: {
+      title: "安全与隐私",
+      reportTitle: "报告安全问题",
+      reportBody: "发现漏洞请私下发邮件告诉我们，不要公开发布。",
+      reportLink: "了解 Zentlink 的安全模型",
+      privacyTitle: "隐私",
+      privacyBody: "iOS 应用没有 Zentlink 账户，也不包含分析、广告或崩溃报告功能。",
+      privacyLink: "阅读隐私政策",
+    },
   },
   pluginsPage: {
     title: "插件",
@@ -498,8 +594,84 @@ const en: Copy = {
       { title: "Product", links: [["Docs", "docs"], ["Plugins", "plugins"], ["Hub", "hub"], ["License", "license"]] },
       { title: "Developers", links: [["MCP", "mcpDocs"], ["Plugin development", "pluginDocs"], ["All providers", "providers"]] },
       { title: "Download", links: [["All platforms", "download"]] },
+      { title: "Help", links: [["Support", "support"], ["Privacy policy", "privacy"]] },
     ],
     rights: "Zentlink is released under the Apache 2.0 license.",
+  },
+  privacyPage: {
+    updated: (y: number, m: number, d: number) =>
+      `Last updated ${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][m - 1]} ${d}, ${y}`,
+  },
+  supportPage: {
+    title: "Support",
+    intro: "Setting up the Zentlink iOS app, connecting it to your computer, and what to check when something doesn't work. If you can't find an answer, email us.",
+    contact: {
+      title: "Contact us",
+      body: "Send questions, bug reports and privacy requests about the app to this address.",
+    },
+    setup: {
+      title: "Set up the app",
+      body: "The iOS app is a client. Your agents run in a daemon on your computer or server, and the app connects to it.",
+      steps: [
+        { name: "Install Zentlink on your computer", body: "The desktop app bundles the daemon and starts it automatically.", link: "Getting started" },
+        {
+          name: "Pair your phone",
+          body: "In the desktop app, open Settings → your host → Pair a device and select Enable relay. Then scan the QR code with Zentlink on your phone, or paste the pairing link.",
+          link: "Connect through the relay",
+        },
+        {
+          name: "Or connect directly",
+          body: "With Tailscale connected on both devices, open Settings → Add host → Direct connection in the phone app and enter the daemon machine's Tailscale IP.",
+          link: "Connect with Tailscale",
+        },
+      ],
+      more: "More guides",
+      docs: [
+        ["Security model", "securityDocs"],
+        ["Voice", "voiceDocs"],
+        ["Updates and betas", "updatesDocs"],
+        ["Common problems", "troubleshooting"],
+      ],
+    },
+    faq: {
+      title: "iOS app questions",
+      items: [
+        {
+          q: "The app can't connect to my computer",
+          a: "Run zentlink daemon status on that machine to check that the daemon is running. The relay is off until you enable it: open Settings → your host → Pair a device and select Enable relay. For a direct or Tailscale connection, note that the daemon listens only on 127.0.0.1:9368 by default, which your phone can't reach, so set it to listen on its Tailscale IP, and check that Tailscale is connected on both devices. If the daemon has a password, enter it in the direct connection setup screen.",
+          link: { label: "Connection troubleshooting", key: "connectivityHelp" },
+        },
+        {
+          q: "Is the relay connection private?",
+          a: "All traffic between your phone and the daemon is end-to-end encrypted. The relay sees only IP addresses, timing, message sizes and session IDs. It cannot read your messages or forge them. Treat the pairing QR code and link like a password and don't share them.",
+          link: { label: "Security model", key: "securityDocs" },
+        },
+        {
+          q: "Notifications aren't arriving",
+          a: "Check that Zentlink is allowed to send notifications in iOS Settings. Notifications come from the daemon you're connected to, when an agent finishes or needs you, and are delivered through Expo's push service and Apple Push Notification service, so that daemon has to be running when the notification is sent.",
+          link: { label: "What a notification contains", key: "privacyMobile" },
+        },
+        {
+          q: "Voice dictation doesn't work or misses my language",
+          a: "Allow Zentlink to use the microphone in iOS Settings. Speech is transcribed by the daemon you're connected to. Dictation is on by default; voice mode is off until you turn it on in Settings → Voice. The default local model is English-only, so for other languages pick a multilingual model in Settings → Voice, such as parakeet-tdt-0.6b-v3-int8 (25 European languages) or whisper-base (99 languages).",
+          link: { label: "Voice docs", key: "voiceDocs" },
+        },
+        {
+          q: "How do I get new versions early?",
+          a: "Join the Zentlink TestFlight beta. The App Store carries stable builds only. Every beta goes to TestFlight after Apple's beta review, and stable releases do too, so testers stay on the latest build.",
+          link: { label: "Updates and betas", key: "betaChannel" },
+        },
+      ],
+    },
+    security: {
+      title: "Security and privacy",
+      reportTitle: "Report a security issue",
+      reportBody: "If you find a vulnerability, email us privately instead of posting it publicly.",
+      reportLink: "How Zentlink keeps your daemon safe",
+      privacyTitle: "Privacy",
+      privacyBody: "The iOS app has no Zentlink account and includes no analytics, advertising or crash reporting.",
+      privacyLink: "Read the privacy policy",
+    },
   },
   pluginsPage: {
     title: "Plugins",

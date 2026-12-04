@@ -20,8 +20,10 @@ npm run sync     # 从旁边的仓库更新文档和插件数据
 | `/plugins` | 插件目录：搜索、分类筛选、复制插件 ID | `src/pages/plugins.tsx` |
 | `/docs`、`/docs/...` | 文档：侧边栏、正文、本页目录、上一篇 / 下一篇 | `src/pages/docs.tsx` |
 | `/hub` | Zentlink Hub 介绍页 | `src/pages/hub.tsx` |
+| `/privacy` | 隐私政策（App Store Connect 的 Privacy Policy URL） | `src/pages/privacy.tsx` |
+| `/support` | iOS 应用支持页（App Store Connect 的 Support URL） | `src/pages/support.tsx` |
 
-插件、文档、Hub 三个页面按需加载，不会拖慢首页。
+首页以外的页面都按需加载，不会拖慢首页。
 
 ## 内容从哪里来
 
@@ -39,6 +41,7 @@ npm run sync     # 从旁边的仓库更新文档和插件数据
   - 在 `zentlink-plugins` 里运行它自己的构建，生成 `dist/index.json`；
   - 或者设置 `PLUGINS_REGISTRY_URL` 指向已部署的插件注册表（`https://<PLUGINS_DOMAIN>`）。
 - 插件介绍里的旧名称 “Paseo” 在同步时会替换成 “Zentlink”，插件 ID 不变。
+- **隐私政策**是手写的，放在 `content/legal/privacy.md` 和 `privacy.zh-CN.md`，`npm run sync` 不会动它。改正文时两个文件一起改，再更新 frontmatter 里的 `lastUpdated`。正文里的 `{{email}}` 在显示时替换成 `src/copy.ts` 里 `contact.email` 的地址，支持页也读这个值，换邮箱只改那一处。
 
 ## 文案和样式
 

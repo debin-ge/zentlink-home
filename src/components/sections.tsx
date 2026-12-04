@@ -587,7 +587,9 @@ export function Philosophy() {
 
 /* ------------------------------------------------------------------- FAQ */
 
-export function FaqList({ items }: { items: Array<{ q: string; a: string }> }) {
+export type FaqItem = { q: string; a: string; link?: { label: string; href: string } };
+
+export function FaqList({ items }: { items: FaqItem[] }) {
   return (
     <div className="border-b border-line">
       {items.map((item) => (
@@ -599,7 +601,14 @@ export function FaqList({ items }: { items: Array<{ q: string; a: string }> }) {
               className="relative size-3.5 shrink-0 text-mute before:absolute before:left-0 before:top-1/2 before:h-px before:w-full before:bg-current after:absolute after:left-1/2 after:top-0 after:h-full after:w-px after:bg-current after:transition-transform group-open:after:scale-y-0"
             />
           </summary>
-          <p className="max-w-[60ch] pb-6 text-[15px] leading-relaxed text-mute">{item.a}</p>
+          <div className="pb-6">
+            <p className="max-w-[60ch] text-[15px] leading-relaxed text-mute">{item.a}</p>
+            {item.link ? (
+              <div className="mt-3">
+                <TextLink href={item.link.href}>{item.link.label}</TextLink>
+              </div>
+            ) : null}
+          </div>
         </details>
       ))}
     </div>
@@ -654,7 +663,7 @@ export function Footer() {
             <Wordmark />
             <p className="mt-4 max-w-[22em] text-[14px] text-mute">{t.footer.tagline}</p>
           </div>
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 md:col-span-8">
+          <div className="grid grid-cols-2 gap-10 md:col-span-8 lg:grid-cols-4">
             {t.footer.cols.map((col) => (
               <div key={col.title}>
                 <h2 className="text-[13px] font-normal text-faint">{col.title}</h2>

@@ -7,6 +7,8 @@ import Home from "./pages/home";
 const PluginsPage = lazy(() => import("./pages/plugins"));
 const DocsPage = lazy(() => import("./pages/docs"));
 const HubPage = lazy(() => import("./pages/hub"));
+const PrivacyPage = lazy(() => import("./pages/privacy"));
+const SupportPage = lazy(() => import("./pages/support"));
 const NotFound = lazy(() => import("./pages/not-found"));
 
 export function App() {
@@ -18,6 +20,8 @@ export function App() {
           <Route path="plugins" element={<PluginsPage />} />
           <Route path="docs/*" element={<DocsPage />} />
           <Route path="hub" element={<HubPage />} />
+          <Route path="privacy" element={<PrivacyPage />} />
+          <Route path="support" element={<SupportPage />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
